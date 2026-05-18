@@ -359,6 +359,9 @@
                     <!-- Simulated Camera Viewport Frame -->
                     <div id="ar-viewport" class="relative my-4 aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center transition-all duration-500 shadow-2xl">
                         
+                        <!-- REAL WEBCAM VIDEO STREAM ELEMENT -->
+                        <video id="ar-webcam" class="absolute inset-0 w-full h-full object-cover hidden" autoplay playsinline muted></video>
+
                         <!-- Grid Matrix Layer that activates when scanned -->
                         <div id="ar-scanning-lines" class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-cyan-500/0 to-cyan-500/5 bg-[size:100%_20px] pointer-events-none hidden"></div>
                         <div id="ar-scan-bar" class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.8)] pointer-events-none hidden"></div>
@@ -719,6 +722,7 @@
     <script>
         /* WEB AUDIO SYNTHESIZER */
         let audioCtx = null;
+        let webcamStream = null; // Store active camera stream tracks
 
         // Initialize Audio context on first user gesture
         function initAudioContext() {
@@ -824,11 +828,60 @@
             }, 4000);
         }
 
+        // Request active user camera streaming
+        async function startRealCamera() {
+            const videoElement = document.getElementById('ar-webcam');
+            const constraints = {
+                video: {
+                    facingMode: 'environment', // Prefer back camera on mobile phones
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                },
+                audio: false
+            };
+
+            try {
+                // Check if mediaDevices API is available
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error("API de cámara no soportada en este navegador o contexto inseguro (requiere HTTPS).");
+                }
+
+                webcamStream = await navigator.mediaDevices.getUserMedia(constraints);
+                videoElement.srcObject = webcamStream;
+                videoElement.classList.remove('hidden');
+                return true;
+            } catch (err) {
+                console.warn("Webcam access failed, falling back to simulation:", err);
+                
+                let friendlyMessage = "No se pudo acceder a la cámara física (requiere HTTPS o permisos explícitos). Iniciando modo simulación digital.";
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    friendlyMessage = "Permiso de cámara denegado. Se ha activado el entorno simulado.";
+                } else if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+                    friendlyMessage = "La cámara requiere una conexión segura HTTPS. Activando modo simulado.";
+                }
+
+                showNotification('Acceso de Cámara', friendlyMessage, 'info');
+                videoElement.classList.add('hidden');
+                return false;
+            }
+        }
+
+        // Close real camera streaming
+        function stopRealCamera() {
+            const videoElement = document.getElementById('ar-webcam');
+            if (webcamStream) {
+                webcamStream.getTracks().forEach(track => track.stop());
+                webcamStream = null;
+            }
+            videoElement.srcObject = null;
+            videoElement.classList.add('hidden');
+        }
+
         /* AR SIMULATOR STATE ENGINE */
         let arActive = false;
         let activeARFilter = 'none';
 
-        function toggleARScan() {
+        async function toggleARScan() {
             initAudioContext();
             const powerBtn = document.getElementById('ar-power-btn');
             const inactiveGraphic = document.getElementById('ar-inactive-graphic');
@@ -839,11 +892,14 @@
             const distanceIndicator = document.getElementById('ar-distance');
 
             if (!arActive) {
-                // Initialize scan sequences
+                // Set scanning loading UI state
                 playScannerSweepSound();
                 scanLines.classList.remove('hidden');
                 scanBar.classList.remove('hidden');
                 
+                powerBtn.innerText = 'SINCRO EN CURSO...';
+                powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300 animate-pulse';
+
                 // Animating scanning sweep effect
                 scanBar.style.transform = 'translateY(0%)';
                 let cycle = 0;
@@ -857,8 +913,8 @@
                     scanBar.style.transform = cycle % 2 === 0 ? 'translateY(0px)' : 'translateY(200px)';
                 }, 1000);
 
-                powerBtn.innerText = 'SINCRO EN CURSO...';
-                powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300 animate-pulse';
+                // Attempt to initiate real device camera
+                const usingRealCam = await startRealCamera();
 
                 setTimeout(() => {
                     // Activate Simulator fully
@@ -871,14 +927,17 @@
                         activeGraphic.classList.add('scale-100');
                         
                         // Set Indicators
-                        statusIndicator.innerText = 'Sincronizado';
+                        statusIndicator.innerText = usingRealCam ? 'Cámara Live' : 'Sincronizado';
                         statusIndicator.className = 'text-green-400 font-bold';
-                        distanceIndicator.innerText = '1.42 m';
+                        distanceIndicator.innerText = usingRealCam ? '0.85 m' : '1.42 m';
 
                         powerBtn.innerText = 'DESCONECTAR VISOR';
                         powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300';
                         
-                        showNotification('Holograma Sincronizado', 'El patrón de marcación ancestral se ha detectado. Proyectando Colibrí Guardián 3D.', 'success');
+                        const successMsg = usingRealCam 
+                            ? 'Cámara real activa. Apunta a tu entorno físico para proyectar el Colibrí Guardián 3D.'
+                            : 'El patrón de marcación ancestral se ha detectado. Proyectando Colibrí Guardián 3D.';
+                        showNotification('Holograma Sincronizado', successMsg, 'success');
                     }, 300);
                 }, 1800);
 
@@ -886,6 +945,9 @@
                 // Disconnect Simulator
                 playChirpSound(250, 0.2);
                 arActive = false;
+                
+                // Stop the hardware camera
+                stopRealCamera();
                 
                 scanLines.classList.add('hidden');
                 scanBar.classList.add('hidden');
