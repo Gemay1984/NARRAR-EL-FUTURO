@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrar el Futuro: Realidad Aumentada & Narrativa Interactiva</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron for Sci-Fi elements, Inter for readable copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles & Animations -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tech-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Custom neon shadows and animations */
+        .neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .neon-glow-purple {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.03); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 5s infinite ease-in-out;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s infinite linear;
+        }
+        /* Custom styled scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center neon-glow-cyan">
+                        <span class="text-white font-black tech-font text-lg">RA</span>
+                    </div>
+                    <span class="tech-font font-bold tracking-wider text-sm sm:text-base bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">NARRAR EL FUTURO</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                    <a href="#teoria" class="hover:text-cyan-400 transition-colors">Teoría</a>
+                    <a href="#video" class="hover:text-cyan-400 transition-colors">Video</a>
+                    <a href="#simulador" class="hover:text-cyan-400 transition-colors">Simulador RA</a>
+                    <a href="#narrativa" class="hover:text-cyan-400 transition-colors">Narrativa Activa</a>
+                    <a href="#quiz" class="hover:text-cyan-400 transition-colors">Reto Evaluable</a>
+                </div>
+                <div>
+                    <a href="#simulador" class="px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-400 text-xs sm:text-sm font-semibold hover:bg-cyan-500 hover:text-slate-950 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                        Probar Simulador
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden py-16 sm:py-24 border-b border-slate-900 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+        <!-- Interactive background grid and elements -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1.5s"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-6">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                Tecnología Narrativa y Educación
+            </span>
+            <h1 class="tech-font text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                El Relato Cobrando <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">Vida Propia</span>
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+                Descubre cómo la <strong class="text-white font-medium">Realidad Aumentada (RA)</strong> convierte el entorno físico del estudiante en un lienzo dinámico para contar historias inmersivas e interactivas.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#simulador" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-slate-950 hover:opacity-95 transition-all shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)]">
+                    Iniciar Experiencia RA
+                </a>
+                <a href="#teoria" class="px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-semibold hover:bg-slate-800 hover:text-white transition-colors">
+                    Explorar Conceptos
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- SECTION 1: THEORY -->
+        <section id="teoria" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-1 text-cyan-400 text-sm font-semibold uppercase tracking-widest tech-font">
+                        <span>// 01. Fundamento Teórico</span>
+                    </div>
+                    <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        La Fusión del Mundo Real y lo Digital
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed font-light">
+                        A diferencia de la Realidad Virtual que te aísla en un espacio digital completo, la <strong class="text-slate-200">Realidad Aumentada (RA)</strong> superpone elementos digitales dinámicos (imágenes, modelos 3D, sonidos, textos) sobre nuestro entorno físico directo a través de un dispositivo visor (móvil, tableta o gafas).
+                    </p>
+                    <p class="text-slate-400 leading-relaxed font-light">
+                        En el ámbito educativo y narrativo, esto genera un impacto cognitivo masivo. Los estudiantes no solo leen de forma pasiva; se vuelven exploradores que interactúan, manipulan objetos conceptuales e investigan capas ocultas del espacio que los rodea.
+                    </p>
+                    <div class="p-4 rounded-xl border border-purple-500/20 bg-purple-950/20">
+                        <p class="text-sm text-purple-300 italic">
+                            💡 "La narrativa transmedia mediante RA promueve el aprendizaje constructivista, impulsando al estudiante a construir significado activamente a través del juego, la curiosidad y la exploración del territorio."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                    <!-- Theory Card 1 -->
+                    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-cyan-500/30 transition-all group duration-300 hover:translate-y-[-4px]">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-5 font-bold text-xl tech-font group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all duration-300">
+                            1
+                        </div>
+                        <h3 class="tech-font font-bold text-white text-lg mb-2">Compromiso Inmersivo</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            La lectura se expande. Al escanear una página, los personajes cobran vida física, hablan directamente con el lector y revelan fragmentos históricos o científicos ocultos.
+                        </p>
+                    </div>
+
+                    <!-- Theory Card 2 -->
+                    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-purple-500/30 transition-all group duration-300 hover:translate-y-[-4px]">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-5 font-bold text-xl tech-font group-hover:bg-purple-500 group-hover:text-slate-950 transition-all duration-300">
+                            2
+                        </div>
+                        <h3 class="tech-font font-bold text-white text-lg mb-2">Narrativa Transmedia</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            La historia se fragmenta de manera intencional a través de múltiples soportes: un libro físico, pistas en el patio escolar mediante geolocalización y misiones interactivas móviles.
+                        </p>
+                    </div>
+
+                    <!-- Theory Card 3 -->
+                    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-pink-500/30 transition-all group duration-300 hover:translate-y-[-4px]">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-5 font-bold text-xl tech-font group-hover:bg-pink-500 group-hover:text-slate-950 transition-all duration-300">
+                            3
+                        </div>
+                        <h3 class="tech-font font-bold text-white text-lg mb-2">Aprendizaje Activo</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            El cerebro aprende mejor haciendo. Interactuar con diagramas astronómicos en 3D flotando sobre el escritorio ayuda a consolidar nociones espaciales difíciles de internalizar en 2D.
+                        </p>
+                    </div>
+
+                    <!-- Theory Card 4 -->
+                    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-blue-500/30 transition-all group duration-300 hover:translate-y-[-4px]">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-5 font-bold text-xl tech-font group-hover:bg-blue-500 group-hover:text-slate-950 transition-all duration-300">
+                            4
+                        </div>
+                        <h3 class="tech-font font-bold text-white text-lg mb-2">Multisensorialidad</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            No solo entra en juego la visión, sino también las respuestas táctiles en pantallas, el audio posicional interactivo y la acción de moverse físicamente por la sala de clase.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EDUCATIONAL VIDEO & DISCUSSION -->
+        <section id="video" class="scroll-mt-24 border-t border-slate-900 pt-16">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1 text-purple-400 text-sm font-semibold uppercase tracking-widest tech-font">
+                    <span>// 02. Caso de Éxito en Aula</span>
+                </span>
+                <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                    Realidad Aumentada y Transmedia Educativa
+                </h2>
+                <p class="text-slate-400 mt-4 font-light">
+                    Visualiza el siguiente reportaje pedagógico sobre cómo la integración de realidades mixtas y el juego transmedia revoluciona el aprendizaje de los alumnos en contextos escolares innovadores.
+                </p>
+            </div>
+
+            <!-- Video Player Display Grid -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Video Holder -->
+                <div class="lg:col-span-7 bg-slate-900 p-3 sm:p-4 rounded-3xl border border-slate-800 shadow-2xl">
+                    <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner">
+                        <iframe 
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://www.youtube.com/embed/lSfAGJLKXD0" 
+                            title="Realidad aumentada y contenido transmedia" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Interactive Video Notes / Reflection panel -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-950/80">
+                        <h3 class="tech-font text-lg font-bold text-white flex items-center gap-2 mb-4">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                            Conceptos Clave del Video
+                        </h3>
+                        <ul class="space-y-4 text-sm text-slate-400 font-light">
+                            <li class="flex gap-2 items-start">
+                                <span class="text-cyan-400 font-bold tech-font">▸</span>
+                                <div><strong class="text-slate-200">Motivación Extrema:</strong> El juego transmedia rompe las barreras tradicionales y logra que el estudiante asuma retos narrativos voluntarios.</div>
+                            </li>
+                            <li class="flex gap-2 items-start">
+                                <span class="text-cyan-400 font-bold tech-font">▸</span>
+                                <div><strong class="text-slate-200">Multisoporte:</strong> El libro de texto tradicional deja de ser un fin en sí mismo para convertirse en una llave o "marcador" que desata la interacción digital.</div>
+                            </li>
+                            <li class="flex gap-2 items-start">
+                                <span class="text-cyan-400 font-bold tech-font">▸</span>
+                                <div><strong class="text-slate-200">Innovación Docente:</strong> Se capacita a docentes para convertirse en diseñadores de experiencias lúdicas, cambiando el rol de simple transmisor a guía de juego.</div>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 pt-6 border-t border-slate-800">
+                            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Enlace alternativo</h4>
+                            <a href="https://youtu.be/lSfAGJLKXD0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 font-medium transition-colors">
+                                Abrir video en YouTube externo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE ACTIVITY (AR SIMULATOR) -->
+        <section id="simulador" class="scroll-mt-24 border-t border-slate-900 pt-16">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1 text-cyan-400 text-sm font-semibold uppercase tracking-widest tech-font">
+                    <span>// 03. Práctica Interactiva</span>
+                </span>
+                <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                    Simulador Portátil de Realidad Aumentada
+                </h2>
+                <p class="text-slate-400 mt-4 font-light">
+                    Experimenta en tiempo real cómo funciona un motor de escaneo de patrones RA en dispositivos móviles. Sigue las instrucciones del panel y activa la simulación del ecosistema mitológico.
+                </p>
+            </div>
+
+            <!-- Simulator Application Panel -->
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Handset Panel: The Instructions & Tools -->
+                <div class="lg:col-span-4 flex flex-col justify-between p-6 sm:p-8 rounded-3xl border border-slate-800 bg-slate-900/50">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 tech-font">MÓDULO SIMULAR RA</span>
+                        </div>
+                        <h3 class="tech-font text-xl font-bold text-white">¿Cómo interactuar con el visor?</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-semibold text-cyan-400 tech-font shrink-0">1</div>
+                                <p class="text-sm text-slate-400 font-light leading-relaxed">
+                                    Observa el visor a la derecha. Simula la cámara trasera de un smartphone apuntando a un <strong class="text-slate-200">Marcador de Runas Ancestrales</strong> apagado.
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-semibold text-cyan-400 tech-font shrink-0">2</div>
+                                <p class="text-sm text-slate-400 font-light leading-relaxed">
+                                    Haz clic en el gran botón <strong class="text-cyan-400 font-semibold">¡DALE VIDA AL MARCADOR!</strong> para iniciar el proceso de escaneo y superposición holográfica digital en tiempo real.
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-semibold text-cyan-400 tech-font shrink-0">3</div>
+                                <p class="text-sm text-slate-400 font-light leading-relaxed">
+                                    Una vez activo el holograma del <strong class="text-slate-200">Colibrí Chamán</strong>, prueba a cambiar los filtros interactivos del visor (Normal, Termográfico o Matriz) y haz clic sobre el colibrí o las esferas mágicas para explorar datos exclusivos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Trigger Hint & Filters Controls -->
+                    <div class="mt-8 pt-6 border-t border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Controles de Visor</span>
+                            <span class="text-[10px] text-green-400 font-bold flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                Audio Sintetizado Habilitado
+                            </span>
+                        </div>
+                        
+                        <!-- Filter Selector -->
+                        <div class="space-y-2">
+                            <label class="text-xs text-slate-500 block">Filtro de Cámara de Escaneo:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="changeARFilter('none', this)" class="filter-btn px-2.5 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-950/20 text-xs text-cyan-400 font-medium hover:bg-cyan-500 hover:text-slate-950 transition-all">
+                                    Predeterminado
+                                </button>
+                                <button onclick="changeARFilter('thermal', this)" class="filter-btn px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-950/50 text-xs text-slate-400 font-medium hover:bg-cyan-500 hover:text-slate-950 transition-all">
+                                    Térmico
+                                </button>
+                                <button onclick="changeARFilter('matrix', this)" class="filter-btn px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-950/50 text-xs text-slate-400 font-medium hover:bg-cyan-500 hover:text-slate-950 transition-all">
+                                    Matriz
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Take capture simulation -->
+                        <button onclick="takeARSnapshot()" class="w-full py-2.5 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white transition-all text-xs font-semibold flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            Capturar Foto en Pantalla
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Handset Panel: The Camera screen simulator -->
+                <div class="lg:col-span-8 flex flex-col justify-between p-4 sm:p-6 rounded-3xl border border-slate-800 bg-slate-950 shadow-inner relative overflow-hidden">
+                    <!-- Tech overlay grid for futuristic scanner feel -->
+                    <div id="ar-grid-overlay" class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40"></div>
+                    
+                    <!-- Scanner state top stats -->
+                    <div class="flex items-center justify-between border-b border-slate-900 pb-3 relative z-10 text-xs text-slate-400 font-mono">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                            <span class="font-bold tracking-wider text-slate-200">LIVE SCANNER [CAM_01]</span>
+                        </div>
+                        <div class="hidden sm:flex items-center gap-4">
+                            <span>FPS: <strong class="text-green-400">60.0</strong></span>
+                            <span>DIST: <strong id="ar-distance" class="text-cyan-400">---</strong></span>
+                            <span>BATT: <strong class="text-slate-200">92%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Camera Viewport Frame -->
+                    <div id="ar-viewport" class="relative my-4 aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center transition-all duration-500 shadow-2xl">
+                        
+                        <!-- Grid Matrix Layer that activates when scanned -->
+                        <div id="ar-scanning-lines" class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-cyan-500/0 to-cyan-500/5 bg-[size:100%_20px] pointer-events-none hidden"></div>
+                        <div id="ar-scan-bar" class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.8)] pointer-events-none hidden"></div>
+
+                        <!-- 4 Corner Focus Overlays -->
+                        <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-slate-700 pointer-events-none" id="corner-tl"></div>
+                        <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-slate-700 pointer-events-none" id="corner-tr"></div>
+                        <div class="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-slate-700 pointer-events-none" id="corner-bl"></div>
+                        <div class="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-slate-700 pointer-events-none" id="corner-br"></div>
+
+                        <!-- Target State 1: Marker Unidentified (Inactive state) -->
+                        <div id="ar-inactive-graphic" class="flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 space-y-6">
+                            <!-- Ancient Monolith SVG Marker -->
+                            <div class="relative group cursor-pointer" onclick="toggleARScan()">
+                                <div class="absolute -inset-2 bg-gradient-to-r from-red-500 to-amber-500 rounded-full blur opacity-10 group-hover:opacity-30 transition duration-300"></div>
+                                <svg class="w-32 h-32 text-slate-500 filter grayscale" viewBox="0 0 100 100" fill="currentColor">
+                                    <!-- Monolith/Rune design -->
+                                    <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" stroke="#475569" stroke-width="2" fill="#1e293b"/>
+                                    <circle cx="50" cy="50" r="22" stroke="#475569" stroke-width="2" fill="#0f172a"/>
+                                    <!-- Ancient symbol inner lines -->
+                                    <path d="M50,20 L50,80 M25,35 L75,65 M25,65 L75,35" stroke="#334155" stroke-width="2"/>
+                                    <circle cx="50" cy="50" r="10" stroke="#f43f5e" stroke-width="1" class="animate-pulse" fill="none"/>
+                                </svg>
+                                <!-- Reticle Target -->
+                                <div class="absolute -inset-4 border-2 border-dashed border-red-500/20 rounded-full animate-spin-slow"></div>
+                            </div>
+                            <div class="space-y-2 max-w-sm">
+                                <p class="text-sm text-red-400 font-bold uppercase tracking-wider tech-font">⚠️ Patrón RA No Detectado</p>
+                                <p class="text-xs text-slate-400">
+                                    Apunta la cámara del simulador hacia la runa o presiona el botón inferior para sincronizar el holograma.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Target State 2: Active Overlay Hologram -->
+                        <div id="ar-active-graphic" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-all duration-500 scale-95">
+                            
+                            <!-- SVG Floating Hummingbird God (Guardiana de la Selva) -->
+                            <div class="relative w-48 h-48 animate-float cursor-pointer" onclick="triggerARCharacterSpeech()">
+                                <!-- Hologram ripple base -->
+                                <ellipse cx="96" cy="170" rx="40" ry="10" fill="rgba(6, 182, 212, 0.15)" class="animate-pulse-slow"></ellipse>
+                                
+                                <svg class="w-full h-full drop-shadow-[0_0_20px_rgba(6,182,212,0.6)]" viewBox="0 0 200 200" fill="none">
+                                    <!-- Glowing matrix background ring -->
+                                    <circle cx="100" cy="100" r="75" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1.5" stroke-dasharray="10 5" class="animate-spin-slow" />
+                                    <circle cx="100" cy="100" r="65" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1" />
+                                    
+                                    <!-- Detailed Hummingbird SVG -->
+                                    <g id="hummingbird" class="transition-transform duration-300 hover:scale-105">
+                                        <!-- Beak -->
+                                        <line x1="100" y1="95" x2="160" y2="85" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+                                        <!-- Left Wing -->
+                                        <path d="M100,90 C80,40 50,45 40,65 C35,75 55,95 85,95" fill="url(#grad-cyan-purple)" opacity="0.8">
+                                            <animateTransform attributeName="transform" type="rotate" from="-20 100 90" to="20 100 90" dur="0.1s" repeatCount="indefinite" />
+                                        </path>
+                                        <!-- Right Wing -->
+                                        <path d="M100,90 C110,40 140,45 150,65 C155,75 135,95 115,95" fill="url(#grad-cyan-purple)" opacity="0.6">
+                                            <animateTransform attributeName="transform" type="rotate" from="20 100 90" to="-20 100 90" dur="0.1s" repeatCount="indefinite" />
+                                        </path>
+                                        <!-- Tail -->
+                                        <path d="M85,120 L75,160 L95,145 L115,160 L105,120 Z" fill="url(#grad-purple-cyan)"/>
+                                        <!-- Body -->
+                                        <path d="M85,90 C85,70 115,70 115,90 C115,110 105,125 100,125 C95,125 85,110 85,90 Z" fill="url(#grad-cyan-blue)" />
+                                        <!-- Eye -->
+                                        <circle cx="108" cy="88" r="2.5" fill="#ffffff" />
+                                        <circle cx="108" cy="88" r="1" fill="#0f172a" />
+                                        <!-- Glowing energy orb in chest -->
+                                        <circle cx="100" cy="100" r="6" fill="#f43f5e" class="animate-pulse" />
+                                    </g>
+
+                                    <!-- Gradients definitions -->
+                                    <defs>
+                                        <linearGradient id="grad-cyan-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#22d3ee" />
+                                            <stop offset="100%" stop-color="#a855f7" />
+                                        </linearGradient>
+                                        <linearGradient id="grad-purple-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#c084fc" />
+                                            <stop offset="100%" stop-color="#06b6d4" />
+                                        </linearGradient>
+                                        <linearGradient id="grad-cyan-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#06b6d4" />
+                                            <stop offset="100%" stop-color="#3b82f6" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                
+                                <!-- Glowing status ring -->
+                                <div class="absolute -inset-2 border border-cyan-400/30 rounded-full animate-ping" style="animation-duration: 2.5s"></div>
+                            </div>
+
+                            <!-- Floating Character Speech dialog bubble -->
+                            <div id="ar-character-speech-bubble" class="absolute -top-6 bg-slate-900 border border-cyan-500/30 text-cyan-200 px-4 py-2.5 rounded-2xl max-w-xs text-xs font-medium shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none">
+                                <span class="text-[10px] text-purple-400 block mb-0.5 uppercase tracking-widest tech-font">KIRIKYÚ (ESPÍRITU GUÍA):</span>
+                                <span id="ar-character-speech-text">¡Bienvenido explorador! Tócame para desatar la leyenda...</span>
+                            </div>
+
+                            <div class="space-y-1 mt-2">
+                                <p class="text-sm text-cyan-400 font-bold uppercase tracking-wider tech-font flex items-center justify-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                    Guardián Sagrado Holográfico Activo
+                                </p>
+                                <p class="text-xs text-slate-300 italic max-w-sm">
+                                    "Soy el heraldo del Dorado. He despertado del letargo digital de las selvas del Guaviare."
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Bar Control Button within Frame -->
+                    <div class="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-4 pt-3 border-t border-slate-900">
+                        <div class="text-slate-500 text-[10px] uppercase font-semibold">
+                            Marcador: <span id="ar-status-indicator" class="text-red-400">Desconectado</span>
+                        </div>
+                        
+                        <button id="ar-power-btn" onclick="toggleARScan()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-cyan-500 hover:to-blue-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                            ¡DALE VIDA AL MARCADOR!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: NARRATIVA CON PUNTOS CALIENTES (HOTSPOTS) -->
+        <section id="narrativa" class="scroll-mt-24 border-t border-slate-900 pt-16">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Narrative Area -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-1 text-pink-400 text-sm font-semibold uppercase tracking-widest tech-font">
+                        <span>// 04. Lectura Enriquecida</span>
+                    </div>
+                    <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white">
+                        La Leyenda del Colibrí Chamán
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed font-light">
+                        Interactúa con la siguiente narración. Las palabras resaltadas con <span class="text-pink-400 font-semibold underline decoration-pink-500/50 underline-offset-4 cursor-pointer hover:text-pink-300">brillo rosado</span> representan <strong class="text-slate-200">Marcadores de Realidad Aumentada</strong> en un libro físico. Haz clic sobre ellas para emular el escaneo con tu visor y revelar la ilustración virtual en el panel contiguo.
+                    </p>
+
+                    <!-- Interactive Rich Story Paragraph -->
+                    <div class="p-6 sm:p-8 rounded-3xl border border-slate-800 bg-slate-900/30 leading-relaxed text-slate-300 space-y-6">
+                        <p class="text-base sm:text-lg font-light leading-loose">
+                            "En las profundidades del <button onclick="triggerHotspot('guaviare', this)" class="hotspot-btn text-pink-400 font-bold border-b-2 border-dashed border-pink-500 hover:border-pink-300 hover:bg-pink-500/10 px-1 rounded transition-all">Serranía del Guaviare</button>, donde las formaciones rocosas relatan milenios de historia, los ancianos hablan del Kirikyú. Él no es un colibrí ordinario; custodia un <button onclick="triggerHotspot('portal', this)" class="hotspot-btn text-pink-400 font-bold border-b-2 border-dashed border-pink-500 hover:border-pink-300 hover:bg-pink-500/10 px-1 rounded transition-all">Portal Ancestral</button> que solo se manifiesta cuando un corazón puro emula el canto sagrado."
+                        </p>
+                        <p class="text-base sm:text-lg font-light leading-loose">
+                            "Los exploradores que cargan consigo las <button onclick="triggerHotspot('runas', this)" class="hotspot-btn text-pink-400 font-bold border-b-2 border-dashed border-pink-500 hover:border-pink-300 hover:bg-pink-500/10 px-1 rounded transition-all">Runas de Luz</button> son capaces de descifrar las coordenadas del misterio. Al aproximar sus visores mágicos, el aire brilla con tonalidades <button onclick="triggerHotspot('oro', this)" class="hotspot-btn text-pink-400 font-bold border-b-2 border-dashed border-pink-500 hover:border-pink-300 hover:bg-pink-500/10 px-1 rounded transition-all">Polvo de Oro</button>, materializando proyecciones celestes de animales que protegen la selva colombiana."
+                        </p>
+                    </div>
+
+                    <!-- Instructions / Legend -->
+                    <p class="text-xs text-slate-500 italic">
+                        * Haz clic en cualquiera de las 4 palabras clave subrayadas para abrir el escáner táctico y ver su despliegue virtual tridimensional simulado.
+                    </p>
+                </div>
+
+                <!-- Right Hologram Display Panel -->
+                <div class="lg:col-span-5 border border-slate-800 bg-slate-950 p-6 rounded-3xl flex flex-col justify-between min-h-[400px] relative overflow-hidden">
+                    <!-- Tech grids for holograms -->
+                    <div class="absolute inset-0 bg-[linear-gradient(to_right,#090d16_1px,transparent_1px),linear-gradient(to_bottom,#090d16_1px,transparent_1px)] bg-[size:2rem_2rem] pointer-events-none"></div>
+                    
+                    <div class="relative z-10 flex items-center justify-between border-b border-slate-900 pb-4">
+                        <span class="tech-font text-xs font-bold text-pink-400 tracking-wider">PROYECCIÓN DE DETALLES HOLO-VIRTUAL</span>
+                        <span class="text-[10px] text-slate-500">MÓDULO: REVELADOR RA</span>
+                    </div>
+
+                    <!-- Display Dynamic Target Area -->
+                    <div id="hotspot-target-view" class="relative z-10 my-8 flex flex-col items-center justify-center text-center py-6 min-h-[220px]">
+                        <!-- Default empty state -->
+                        <div id="hotspot-default" class="space-y-4">
+                            <svg class="w-16 h-16 text-slate-800 mx-auto animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                            <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                                Esperando escaneo de palabras clave. Haz clic en las palabras resaltadas del texto para proyectar el elemento virtual correspondiente.
+                            </p>
+                        </div>
+
+                        <!-- Hotspot 1: Guaviare -->
+                        <div id="hotspot-guaviare" class="hidden space-y-4">
+                            <div class="w-24 h-24 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.1)]">
+                                <svg class="w-14 h-14 text-cyan-400 animate-float" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="tech-font font-bold text-white text-lg">Serranía de Chiribiquete / Guaviare</h4>
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase mt-1">COORDENADAS ANCESTRALES</span>
+                                <p class="text-xs text-slate-400 mt-2 max-w-sm">
+                                    Territorio precolombino colombiano famoso por sus "Tepuyes" y murales rupestres antiguos que datan de hace 12,000 años. La cuna ideal de portales mitológicos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot 2: Portal -->
+                        <div id="hotspot-portal" class="hidden space-y-4">
+                            <!-- Rotating Sacred Portal SVG -->
+                            <div class="w-24 h-24 mx-auto relative flex items-center justify-center">
+                                <svg class="w-20 h-20 text-purple-400 animate-spin-slow" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-dasharray="10, 5" stroke-width="2"/>
+                                    <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-dasharray="5, 5" stroke-width="1.5"/>
+                                    <polygon points="50,15 80,65 20,65" fill="none" stroke="#db2777" stroke-width="2"/>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center text-pink-500 animate-pulse text-xl">✦</div>
+                            </div>
+                            <div>
+                                <h4 class="tech-font font-bold text-white text-lg">Portal Dimensional</h4>
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20 uppercase mt-1">ELEM: COSMOLÓGICO</span>
+                                <p class="text-xs text-slate-400 mt-2 max-w-sm">
+                                    Entrada a dimensiones alternas protegida por la física de los chamanes antiguos. Su escaneo en RA devela la constelación cósmica que guía al Dorado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot 3: Runas -->
+                        <div id="hotspot-runas" class="hidden space-y-4">
+                            <div class="w-24 h-24 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
+                                <svg class="w-12 h-12 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="tech-font font-bold text-white text-lg">Runas de Luz</h4>
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase mt-1">CLAVE DE AUTENTICACIÓN</span>
+                                <p class="text-xs text-slate-400 mt-2 max-w-sm">
+                                    Símbolos geométricos que los dispositivos electrónicos reconocen como "marcadores visuales". Desbloquean pistas cifradas en la pantalla del usuario.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot 4: Oro -->
+                        <div id="hotspot-oro" class="hidden space-y-4">
+                            <div class="w-24 h-24 mx-auto rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.2)]">
+                                <svg class="w-12 h-12 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm4.707 3.707a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L8.414 9H10a3 3 0 013 3v1a1 1 0 102 0v-1a5 5 0 00-5-5H8.414l1.293-1.293z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="tech-font font-bold text-white text-lg">Polvo de Oro Mágico</h4>
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 uppercase mt-1">ELEM: NARRATIVO</span>
+                                <p class="text-xs text-slate-400 mt-2 max-w-sm">
+                                    Representa el brillo mítico del Dorado de Guatavita. En la RA, es un efecto de partículas luminosas digitales en cascada que indica tesoros e interacciones ocultas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 border-t border-slate-900 pt-4 flex justify-between items-center text-[10px] text-slate-500">
+                        <span>ESTADO: <strong id="hotspot-status" class="text-cyan-400">INACTIVO</strong></span>
+                        <span>INTERACCIÓN: CAPA DE RA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CUESTIONARIO REFLEXIVO (QUIZ) -->
+        <section id="quiz" class="scroll-mt-24 border-t border-slate-900 pt-16">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1 text-pink-400 text-sm font-semibold uppercase tracking-widest tech-font">
+                    <span>// 05. Autoevaluación</span>
+                </span>
+                <h2 class="tech-font text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                    Reto de Saberes: RA y Narrativa
+                </h2>
+                <p class="text-slate-400 mt-4 font-light">
+                    Pon a prueba los conceptos aprendidos hoy en esta autoevaluación interactiva. Recibe retroalimentación inmediata y comprueba si estás listo para diseñar relatos inmersivos.
+                </p>
+            </div>
+
+            <!-- Quiz Layout Container -->
+            <div class="max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl border border-slate-800 bg-slate-900/40 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Active Question Space -->
+                <div id="quiz-question-container">
+                    <div class="flex justify-between items-center text-xs text-slate-400 mb-6 font-mono">
+                        <span>PREGUNTA <strong id="quiz-current-num" class="text-pink-400">1</strong> DE 3</span>
+                        <span>PUNTUACIÓN ACTUAL: <strong id="quiz-score" class="text-green-400">000</strong></span>
+                    </div>
+
+                    <!-- Question text -->
+                    <h3 id="quiz-question-text" class="tech-font text-xl font-bold text-white mb-6">
+                        ¿Cuál es la diferencia fundamental entre la Realidad Aumentada (RA) y la Realidad Virtual (RV)?
+                    </h3>
+
+                    <!-- Answers Stack -->
+                    <div class="space-y-3" id="quiz-options-container">
+                        <!-- Option A -->
+                        <button onclick="checkQuizAnswer(0)" class="option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-pink-500/40 hover:bg-pink-950/10 transition-all text-sm font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                            <span>A. La RA aísla por completo al usuario introduciéndolo en un mundo 100% digitalizado.</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono">A</span>
+                        </button>
+                        <!-- Option B -->
+                        <button onclick="checkQuizAnswer(1)" class="option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-pink-500/40 hover:bg-pink-950/10 transition-all text-sm font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                            <span>B. La RA superpone objetos e interactividad digital sobre el mundo real sin desconectarnos de él.</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono">B</span>
+                        </button>
+                        <!-- Option C -->
+                        <button onclick="checkQuizAnswer(2)" class="option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-pink-500/40 hover:bg-pink-950/10 transition-all text-sm font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                            <span>C. La RA solo funciona en salas de cine especializadas y no se puede portar en móviles.</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono">C</span>
+                        </button>
+                    </div>
+
+                    <!-- Feedback message display -->
+                    <div id="quiz-feedback" class="mt-6 p-4 rounded-xl border border-slate-800 bg-slate-950/80 hidden">
+                        <span id="quiz-feedback-title" class="text-xs font-bold tech-font block uppercase mb-1"></span>
+                        <p id="quiz-feedback-desc" class="text-xs text-slate-400 leading-relaxed font-light"></p>
+                    </div>
+
+                    <!-- Next button -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-slate-950 font-bold text-xs tracking-wider tech-font transition-all duration-300 opacity-50 cursor-not-allowed uppercase" disabled>
+                            Siguiente Pregunta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Completion Screen -->
+                <div id="quiz-result-container" class="hidden text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-green-500/10 text-green-400 border border-green-500/20 rounded-full flex items-center justify-center mx-auto text-3xl shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+                        🏆
+                    </div>
+                    <div>
+                        <h3 class="tech-font text-2xl font-extrabold text-white">¡Desafío Completado!</h3>
+                        <p class="text-slate-400 text-sm mt-2 font-light max-w-md mx-auto">
+                            Has finalizado el test interactivo de Realidad Aumentada y Narrativas Transmedia. Sigue explorando.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 max-w-sm mx-auto">
+                        <span class="text-xs text-slate-500 block uppercase tracking-wider">Tu Puntuación</span>
+                        <strong class="text-4xl text-green-400 tech-font block mt-1" id="quiz-final-score">0</strong>
+                    </div>
+                    <div>
+                        <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 text-xs font-bold tech-font tracking-wider uppercase transition-colors">
+                            Reiniciar Evaluación
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER AND CREDIT -->
+    <footer class="border-t border-slate-900 bg-slate-950/60 py-12 mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500 font-light">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold tech-font">RA</span>
+                <span>© 2026 Narrar el Futuro. Diseñado como experiencia de aprendizaje digital interactiva.</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#teoria" class="hover:text-slate-400 transition-colors">Teoría</a>
+                <a href="#simulador" class="hover:text-slate-400 transition-colors">Simulador</a>
+                <a href="#quiz" class="hover:text-slate-400 transition-colors">Reto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOCK ALERTS INSTEAD OF NATIVE JS ALERTS -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* WEB AUDIO SYNTHESIZER */
+        let audioCtx = null;
+
+        // Initialize Audio context on first user gesture
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Play high-tech chirp sound
+        function playChirpSound(freq = 800, dur = 0.1) {
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                // Sweep frequency up for high-tech feeling
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + dur);
+
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {
+                console.log("Audio API not supported or interaction deferred");
+            }
+        }
+
+        // Play sci-fi radar/scanner sweep sound
+        function playScannerSweepSound() {
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.6);
+
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.6);
+            } catch (e) {
+                console.log("Audio sweep error:", e);
+            }
+        }
+
+        // Custom notification system instead of alert()
+        function showNotification(title, message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `p-4 rounded-xl border pointer-events-auto shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 max-w-sm ${
+                type === 'success' 
+                    ? 'border-green-500/30 bg-slate-900 text-green-400' 
+                    : 'border-cyan-500/30 bg-slate-900 text-cyan-400'
+            }`;
+
+            toast.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <span class="text-lg font-bold">${type === 'success' ? '✓' : 'ℹ'}</span>
+                    <div>
+                        <strong class="tech-font text-xs font-bold block uppercase">${title}</strong>
+                        <p class="text-xs text-slate-400 leading-relaxed font-light mt-0.5">${message}</p>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            
+            // Force reflow
+            toast.offsetHeight;
+            
+            // Animate In
+            toast.classList.remove('translate-y-2', 'opacity-0');
+            
+            // Play a feedback chirp
+            playChirpSound(440, 0.15);
+
+            // Animate Out & Destroy
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-10px]', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        /* AR SIMULATOR STATE ENGINE */
+        let arActive = false;
+        let activeARFilter = 'none';
+
+        function toggleARScan() {
+            initAudioContext();
+            const powerBtn = document.getElementById('ar-power-btn');
+            const inactiveGraphic = document.getElementById('ar-inactive-graphic');
+            const activeGraphic = document.getElementById('ar-active-graphic');
+            const scanLines = document.getElementById('ar-scanning-lines');
+            const scanBar = document.getElementById('ar-scan-bar');
+            const statusIndicator = document.getElementById('ar-status-indicator');
+            const distanceIndicator = document.getElementById('ar-distance');
+
+            if (!arActive) {
+                // Initialize scan sequences
+                playScannerSweepSound();
+                scanLines.classList.remove('hidden');
+                scanBar.classList.remove('hidden');
+                
+                // Animating scanning sweep effect
+                scanBar.style.transform = 'translateY(0%)';
+                let cycle = 0;
+                const scanInterval = setInterval(() => {
+                    if(!arActive) {
+                        clearInterval(scanInterval);
+                        return;
+                    }
+                    cycle++;
+                    scanBar.style.transition = 'transform 1s ease-in-out';
+                    scanBar.style.transform = cycle % 2 === 0 ? 'translateY(0px)' : 'translateY(200px)';
+                }, 1000);
+
+                powerBtn.innerText = 'SINCRO EN CURSO...';
+                powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300 animate-pulse';
+
+                setTimeout(() => {
+                    // Activate Simulator fully
+                    arActive = true;
+                    inactiveGraphic.classList.add('opacity-0', 'pointer-events-none');
+                    
+                    setTimeout(() => {
+                        inactiveGraphic.classList.add('hidden');
+                        activeGraphic.classList.remove('opacity-0', 'pointer-events-none');
+                        activeGraphic.classList.add('scale-100');
+                        
+                        // Set Indicators
+                        statusIndicator.innerText = 'Sincronizado';
+                        statusIndicator.className = 'text-green-400 font-bold';
+                        distanceIndicator.innerText = '1.42 m';
+
+                        powerBtn.innerText = 'DESCONECTAR VISOR';
+                        powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300';
+                        
+                        showNotification('Holograma Sincronizado', 'El patrón de marcación ancestral se ha detectado. Proyectando Colibrí Guardián 3D.', 'success');
+                    }, 300);
+                }, 1800);
+
+            } else {
+                // Disconnect Simulator
+                playChirpSound(250, 0.2);
+                arActive = false;
+                
+                scanLines.classList.add('hidden');
+                scanBar.classList.add('hidden');
+                
+                activeGraphic.classList.remove('scale-100');
+                activeGraphic.classList.add('opacity-0', 'pointer-events-none');
+                
+                inactiveGraphic.classList.remove('hidden');
+                setTimeout(() => {
+                    inactiveGraphic.classList.remove('opacity-0', 'pointer-events-none');
+                }, 50);
+
+                statusIndicator.innerText = 'Desconectado';
+                statusIndicator.className = 'text-red-400 font-bold';
+                distanceIndicator.innerText = '---';
+
+                powerBtn.innerText = '¡DALE VIDA AL MARCADOR!';
+                powerBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 font-bold text-slate-950 text-xs sm:text-sm tracking-wider tech-font transition-all duration-300 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]';
+                
+                // Hide speech
+                document.getElementById('ar-character-speech-bubble').classList.add('opacity-0');
+            }
+        }
+
+        // Change simulated viewport filters
+        function changeARFilter(filter, button) {
+            initAudioContext();
+            playChirpSound(600, 0.08);
+
+            // Update UI selected filter button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-950/50 text-xs text-slate-400 font-medium hover:bg-cyan-500 hover:text-slate-950 transition-all';
+            });
+            button.className = 'filter-btn px-2.5 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-950/20 text-xs text-cyan-400 font-medium hover:bg-cyan-500 hover:text-slate-950 transition-all';
+
+            const viewport = document.getElementById('ar-viewport');
+            
+            // Clean former filters
+            viewport.style.filter = 'none';
+
+            if (filter === 'thermal') {
+                // Purple and red infrared overlay
+                viewport.style.filter = 'hue-rotate(240deg) saturate(3) contrast(1.5)';
+                showNotification('Filtro Térmico', 'Cambio a cámara termográfica. Escaneando firma calórica del holograma.');
+            } else if (filter === 'matrix') {
+                // High contrast digital monitor overlay
+                viewport.style.filter = 'grayscale(1) contrast(3) brightness(0.8) sepia(1) hue-rotate(85deg)';
+                showNotification('Filtro Matriz', 'Matriz binaria cargada. Leyendo datos vectoriales y coordenadas de profundidad.');
+            } else {
+                showNotification('Cámara Normal', 'Regresando a espectro cromático natural de la cámara.');
+            }
+        }
+
+        // Interact with hummingbird inside simulated view
+        const characterSpeeches = [
+            "¡Cuidado explorador! Mis alas vibran a frecuencias transmedia ancestrales.",
+            "En Chiribiquete, las pinturas rupestres son en realidad códigos de barras primitivos.",
+            "Un relato no vive en las hojas inertes de un papel, sino en la interacción libre.",
+            "Toca las palabras mágicas del texto del Guaviare para conjurar sabiduría."
+        ];
+        let speechIndex = 0;
+
+        function triggerARCharacterSpeech() {
+            if (!arActive) return;
+            initAudioContext();
+            playChirpSound(900, 0.12);
+
+            const bubble = document.getElementById('ar-character-speech-bubble');
+            const speechText = document.getElementById('ar-character-speech-text');
+
+            speechText.innerText = characterSpeeches[speechIndex];
+            speechIndex = (speechIndex + 1) % characterSpeeches.length;
+
+            bubble.classList.remove('opacity-0');
+            
+            // Auto hide bubble after 5s
+            setTimeout(() => {
+                bubble.classList.add('opacity-0');
+            }, 5000);
+        }
+
+        // Generate snapshot mocking
+        function takeARSnapshot() {
+            initAudioContext();
+            playChirpSound(1200, 0.25);
+            showNotification('Foto Capturada', 'Captura de pantalla RA guardada simuladamente en el portafolio del estudiante.', 'success');
+        }
+
+
+        /* STORY HOTSPOTS CODE */
+        function triggerHotspot(id, button) {
+            initAudioContext();
+            playChirpSound(750, 0.1);
+
+            // Clean active states of text buttons
+            document.querySelectorAll('.hotspot-btn').forEach(btn => {
+                btn.className = "hotspot-btn text-pink-400 font-bold border-b-2 border-dashed border-pink-500 hover:border-pink-300 hover:bg-pink-500/10 px-1 rounded transition-all";
+            });
+            // Mark selected word active
+            button.className = "hotspot-btn text-slate-950 font-black bg-pink-500 border-b-2 border-pink-300 px-1.5 py-0.5 rounded transition-all scale-105 shadow-[0_0_15px_rgba(236,72,153,0.4)]";
+
+            // Hide all projection options
+            document.getElementById('hotspot-default').classList.add('hidden');
+            document.getElementById('hotspot-guaviare').classList.add('hidden');
+            document.getElementById('hotspot-portal').classList.add('hidden');
+            document.getElementById('hotspot-runas').classList.add('hidden');
+            document.getElementById('hotspot-oro').classList.add('hidden');
+
+            // Unhide target
+            const activeProjection = document.getElementById(`hotspot-${id}`);
+            activeProjection.classList.remove('hidden');
+            activeProjection.classList.add('animate-float');
+
+            // Set HUD State
+            document.getElementById('hotspot-status').innerText = 'PROYECTANDO';
+            document.getElementById('hotspot-status').className = 'text-pink-400 font-bold animate-pulse';
+
+            showNotification('Lectura Escaneada', `Sincronizando marcador textual de '${id.toUpperCase()}'. Datos holográficos listos.`);
+        }
+
+
+        /* QUIZ IMPLEMENTATION */
+        const quizData = [
+            {
+                question: "¿Cuál es la diferencia fundamental entre la Realidad Aumentada (RA) y la Realidad Virtual (RV)?",
+                options: [
+                    "La RA aísla por completo al usuario introduciéndolo en un mundo 100% digitalizado.",
+                    "La RA superpone objetos e interactividad digital sobre el mundo real sin desconectarnos de él.",
+                    "La RA solo funciona en salas de cine especializadas y no se puede portar en móviles."
+                ],
+                correct: 1,
+                feedback: "¡Excelente! La Realidad Aumentada fusiona el entorno físico circundante con capas de información digital complementarias, facilitando el aprendizaje situado."
+            },
+            {
+                question: "En una narrativa transmedia escolar, ¿qué papel juega un libro físico enriquecido?",
+                options: [
+                    "Ninguno, las narrativas digitales reemplazan del todo el uso de libros o lecturas físicas.",
+                    "Es el único medio educativo válido y la tecnología es opcional o de entretenimiento.",
+                    "Actúa como un portal o 'marcador visual' que enlaza la experiencia física con misiones de RA en móviles."
+                ],
+                correct: 2,
+                feedback: "¡Fantástico! Los libros enriquecidos convierten la lectura analógica tradicional en un disparador de interactividad virtual, fomentando la lectura activa."
+            },
+            {
+                question: "¿Qué ventaja pedagógica ofrece interactuar con modelos 3D y simulaciones de RA?",
+                options: [
+                    "Disminuye la comprensión lectora porque distrae de la caligrafía.",
+                    "Consolida nociones espaciales difíciles, estimulando el pensamiento crítico multisensorial.",
+                    "Ninguna, los estudiantes se cansan rápidamente y prefieren dictados planos."
+                ],
+                correct: 1,
+                feedback: "¡Perfecto! La estimulación sensorial táctil, visual y de audio en tiempo real consolida aprendizajes cognitivos más rápidos y duraderos."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnsweredCurrent = false;
+
+        function checkQuizAnswer(selectedIndex) {
+            if (hasAnsweredCurrent) return; // Prevent multiple clicks on single question
+            initAudioContext();
+            hasAnsweredCurrent = true;
+
+            const question = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('#quiz-options-container button');
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackDesc = document.getElementById('quiz-feedback-desc');
+            const scoreLabel = document.getElementById('quiz-score');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            // Style buttons to show correct vs incorrect
+            options.forEach((btn, index) => {
+                if (index === question.correct) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-xl border border-green-500 bg-green-950/20 text-sm font-medium text-green-300 flex items-center justify-between";
+                } else if (index === selectedIndex) {
+                    btn.className = "option-btn w-full text-left p-4 rounded-xl border border-red-500 bg-red-950/20 text-sm font-medium text-red-300 flex items-center justify-between";
+                } else {
+                    btn.className = "option-btn w-full text-left p-4 rounded-xl border-slate-900 bg-slate-950/20 text-sm font-medium text-slate-600 flex items-center justify-between opacity-50";
+                }
+            });
+
+            // Handle points and audio cues
+            if (selectedIndex === question.correct) {
+                score += 100;
+                playChirpSound(880, 0.2); // Success tone
+                feedbackTitle.innerText = "¡CORRECTO! +100 PTS";
+                feedbackTitle.className = "text-xs font-bold tech-font block uppercase mb-1 text-green-400";
+                scoreLabel.innerText = score.toString().padStart(3, '0');
+            } else {
+                playChirpSound(220, 0.3); // Wrong tone
+                feedbackTitle.innerText = "RESPUESTA INCORRECTA";
+                feedbackTitle.className = "text-xs font-bold tech-font block uppercase mb-1 text-red-400";
+            }
+
+            feedbackDesc.innerText = question.feedback;
+            feedbackBox.classList.remove('hidden');
+
+            // Unlock Next Button
+            nextBtn.disabled = false;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-slate-950 font-bold text-xs tracking-wider tech-font transition-all duration-300 cursor-pointer uppercase";
+        }
+
+        function nextQuizQuestion() {
+            if (!hasAnsweredCurrent) return;
+            initAudioContext();
+            playChirpSound(600, 0.08);
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizData.length) {
+                // Reset state for new question
+                hasAnsweredCurrent = false;
+                
+                document.getElementById('quiz-current-num').innerText = currentQuestionIndex + 1;
+                document.getElementById('quiz-feedback').classList.add('hidden');
+                
+                const nextBtn = document.getElementById('quiz-next-btn');
+                nextBtn.disabled = true;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-slate-950 font-bold text-xs tracking-wider tech-font transition-all duration-300 opacity-50 cursor-not-allowed uppercase";
+
+                const question = quizData[currentQuestionIndex];
+                document.getElementById('quiz-question-text').innerText = question.question;
+
+                // Render options
+                const container = document.getElementById('quiz-options-container');
+                container.innerHTML = '';
+                question.options.forEach((opt, index) => {
+                    const char = String.fromCharCode(65 + index); // A, B, C
+                    container.innerHTML += `
+                        <button onclick="checkQuizAnswer(${index})" class="option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-pink-500/40 hover:bg-pink-950/10 transition-all text-sm font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                            <span>${char}. ${opt}</span>
+                            <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono">${char}</span>
+                        </button>
+                    `;
+                });
+            } else {
+                // Show final result block
+                document.getElementById('quiz-question-container').classList.add('hidden');
+                document.getElementById('quiz-result-container').classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = score;
+                showNotification('Reto Finalizado', `Has acumulado un total de ${score} puntos. ¡Felicidades!`, 'success');
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            hasAnsweredCurrent = false;
+
+            document.getElementById('quiz-score').innerText = "000";
+            document.getElementById('quiz-current-num').innerText = "1";
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-slate-950 font-bold text-xs tracking-wider tech-font transition-all duration-300 opacity-50 cursor-not-allowed uppercase";
+
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-question-container').classList.remove('hidden');
+
+            const question = quizData[0];
+            document.getElementById('quiz-question-text').innerText = question.question;
+
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+            question.options.forEach((opt, index) => {
+                const char = String.fromCharCode(65 + index);
+                container.innerHTML += `
+                    <button onclick="checkQuizAnswer(${index})" class="option-btn w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-pink-500/40 hover:bg-pink-950/10 transition-all text-sm font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                        <span>A. ${opt}</span>
+                        <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-500 font-mono">${char}</span>
+                    </button>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
